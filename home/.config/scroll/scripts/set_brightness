@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Set brightness (0-100) on all external monitors using ddcutil.
+# Usage: set-brightness.sh <0-100>
+
+set -euo pipefail
+
+if [[ $# -ne 1 ]] || ! [[ $1 =~ ^[0-9]+$ ]] || (( $1 > 100 )); then
+    echo "Usage: $(basename "$0") <0-100>" >&2
+    exit 1
+fi
+
+level=$1
+
+# Grab the I2C bus number of each valid display (skips "Invalid display" entries)
+mapfile -t buses < <(
+    ddcutil detect --brief 2>/dev/null | awk '
+        /^Display/          { valid = 1; next }
+        /^Invalid display/  { valid = 0; next }
+        valid && /I2C bus:/ { sub(/.*i2c-/, ""); print; valid = 0 }
+    '
+)
+
+if (( ${#buses[@]} == 0 )); then
+    echo "No DDC/CI-capable monitors found." >&2
+    exit 1
+fi
+
+for bus in "${buses[@]}"; do
+    echo "Setting monitor on i2c-$bus to $level%"
+    ddcutil --bus "$bus" setvcp 10 "$level" || echo "  Failed on i2c-$bus" >&2
+done
