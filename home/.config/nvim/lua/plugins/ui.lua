@@ -74,7 +74,7 @@ return {
   -- Multicursor
   {
     "jake-stewart/multicursor.nvim",
-    branch = "1.0",
+    branch = "native",
     config = function()
       local mc = require("multicursor-nvim")
       mc.setup()
