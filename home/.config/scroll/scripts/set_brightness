@@ -28,4 +28,5 @@ fi
 for bus in "${buses[@]}"; do
     echo "Setting monitor on i2c-$bus to $level%"
     ddcutil --bus "$bus" setvcp 10 "$level" || echo "  Failed on i2c-$bus" >&2
+    echo "$level" > "$XDG_RUNTIME_DIR"/wob.sock
 done

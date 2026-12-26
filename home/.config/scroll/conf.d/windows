@@ -33,7 +33,7 @@ for_window [title="Blender Render" app_id="blender"] floating enable; \
 
 # Start following apps in full-width
 for_window [app_id="org.gnome.Evolution" title="^Mail — Evolution$"] set_size h 1.0
-for_window [app_id="org.gnome.Evolution" title="^[Inbox|Posteingang] \(.*$"] set_size h 1.0
+for_window [app_id="org.gnome.Evolution" title="^Inbox$"] set_size h 1.0
 for_window [app_id="blender"] set_size h 1.0
 for_window [app_id="prusa-slicer"] set_size h 1.0
 for_window [app_id="PrusaSlicer"] set_size h 1.0
@@ -61,7 +61,7 @@ for_window [app_id="org.gnome.Evolution" title="Appointment — .*"] floating en
 for_window [app_id="org.gnome.Evolution" title="Besprechung .*"] floating enable
 for_window [app_id="org.gnome.Evolution" title="^Drucken$"] floating enable
 for_window [app_id="evolution-alarm-notif"] floating enable
-for_window [app_id="foot" title="^compose-message"] floating enable; \
+for_window [app_id="footclient" title="^compose-message"] floating enable; \
     resize width 1000 height 720;
 # Multimedia
 for_window [app_id="pavucontrol"] floating enable
@@ -124,18 +124,23 @@ for_window [class="^Steam$" title="^Screenshot Uploader$"] floating enable
 for_window [class="^Steam$" title="^Steam Guard - Computer Authorization Required$"] floating enable
 for_window [title="^Steam Keyboard$"] floating enable
 for_window [class="hl_linux" title="Counter-Strike"] fullscreen enable
+# Gmsh
+for_window [class="FLTK" title="Visibility"] floating enable
+for_window [class="FLTK" title="Plugins"] floating enable
 # Firefox
 for_window [app_id="firefox" title="^Picture-in-Picture$"] floating enable; \
     sticky enable; \
     move position 1250 0
 for_window [app_id="firefox" title="^Firefox — Sharing Indicator$"] floating enable; \
     move position 1800 920
+for_window [app_id="firefox" title="^Opening .*$"] floating enable; \
+    resize set width 550 height 400
 for_window [title="^nvim-tridactyl$"] floating enable
 # for_window [app_id="firefox" title="^Opening .*"] resize set width 550 height 430
 for_window [app_id="org.pwmt.zathura" title="^\/tmp\/firefox"] floating enable; \
     resize set width 1000 height 1050
 # Misc
-for_window [app_id="foot" title="vimwiki"] floating enable; \
+for_window [app_id="footclient" title="vimwiki"] floating enable; \
     resize set width 860 height 810
 for_window [class="feh" title="^pass: .*"] floating enable
 for_window [title="^Vibrometer.*"] floating enable; \
@@ -166,7 +171,7 @@ for_window [app_id = "solvespace" title = "^Property Browser — SolveSpace"] fl
     resize set width 450px height 500px; \
     move position 1100 60
 for_window [app_id = "gpick"] floating enable
-for_window [app_id = "localsend"] floating enable
+for_window [app_id = "org.localsend.localsend_app"] floating enable; resize set width 1000px height 650px
 for_window [class = "Darktable" title = "^darktable - darkroom preview"] floating enable
 for_window [app_id = "com.nextcloud.desktopclient.nextcloud"] floating enable
 
