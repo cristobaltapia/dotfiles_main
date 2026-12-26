@@ -25,9 +25,9 @@ set $up r
 set $right h
 
 set $out-main eDP-1
-set $out-left DP-12 DP-13 "Dell Inc. DELL U3225QE 19C6MF4"
+set $out-left "Dell Inc. DELL U3225QE 19C6MF4" "Samsung Electric Company LS27D70xE HK2L100522"
 #set $out-secondary DP-1
-set $out-secondary DP-4
+set $out-secondary "Dell Inc. DELL U2724D 27JTNJ4"
 
 output eDP-1 {
   color_profile icc ~/.config/sway/icc/framework_13.icc
@@ -141,11 +141,19 @@ animations {
     bindsym $mod+alt+$right move container to output right; focus output right
     bindsym $mod+alt+$up move container to output up; focus output up
     bindsym $mod+alt+$down move container to output down; focus output down
+    bindsym $mod+alt+Left move container to output left; focus output left
+    bindsym $mod+alt+Right move container to output right; focus output right
+    bindsym $mod+alt+Up move container to output up; focus output up
+    bindsym $mod+alt+Down move container to output down; focus output down
     # Move workspace to outputs
     bindsym $mod+Shift+Ctrl+$left move workspace to output left; focus output left
     bindsym $mod+Shift+Ctrl+$right move workspace to output right; focus output right
     bindsym $mod+Shift+Ctrl+$up move workspace to output up; focus output up
     bindsym $mod+Shift+Ctrl+$down move workspace to output down; focus output down
+    bindsym $mod+Shift+Ctrl+Left move workspace to output left; focus output left
+    bindsym $mod+Shift+Ctrl+Right move workspace to output right; focus output right
+    bindsym $mod+Shift+Ctrl+Up move workspace to output up; focus output up
+    bindsym $mod+Shift+Ctrl+Down move workspace to output down; focus output down
 
     # Move inside and outside column
     bindsym $mod+k move right nomode
@@ -196,10 +204,10 @@ animations {
     workspace 4 output $out-left $out-main
     workspace 5 output $out-left $out-main
     workspace 6 output $out-left $out-main
-    workspace 7 output $out-main
-    workspace 8 output $out-main
-    workspace 9 output $out-main
-    workspace 10 output $out-main
+    workspace 7 output $out-secondary $out-main
+    workspace 8 output $out-secondary $out-main
+    workspace 9 output $out-secondary $out-main
+    workspace 10 output $out-secondary $out-main
     workspace P1 output $out-secondary $out-left
     workspace P2 output $out-secondary $out-left
     workspace P3 output $out-secondary $out-left
@@ -346,8 +354,8 @@ exec_always "kanshictl reload"
 # ------------------------------------------
 # Fonts
 font "Inter Display,Inter Display Medium 10"
-exec_always gsettings set org.gnome.desktop.interface font-name "Inter Display,Inter Display Medium 12"
-exec_always gsettings set org.gnome.desktop.interface document-font-name "Inter Display,Inter Display Medium 12"
+exec_always gsettings set org.gnome.desktop.interface font-name "Inter Display Medium 12"
+exec_always gsettings set org.gnome.desktop.interface document-font-name "Inter Display Medium 12"
 exec_always gsettings set org.gnome.desktop.interface monospace-font-name "FuraCode Nerd Font Medium 12"
 
 # Fix delay in start of GTK apps
